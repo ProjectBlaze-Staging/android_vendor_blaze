@@ -105,6 +105,24 @@ PIXEL_SOUND_FILES := \
 PRODUCT_COPY_FILES += $(foreach fn,$(PIXEL_SOUND_FILES),\
     vendor/blaze/prebuilt/common/media/audio/ui/$(fn).ogg:$(TARGET_COPY_OUT_PRODUCT)/media/audio/ui/$(fn).ogg)
 
+# Default QS panel selection (both stay compiled in; only selects the default)
+ifeq ($(USE_RISING_QS),true)
+ifeq ($(USE_ColorCC_QS),true)
+$(error Both USE_RISING_QS and USE_ColorCC_QS cannot be true at the same time)
+endif
+endif
+
+ifeq ($(USE_ColorCC_QS),true)
+USE_RISING_QS ?= false
+DEFAULT_QS_PANEL := colorcc
+else
+USE_RISING_QS ?= true
+USE_ColorCC_QS ?= false
+DEFAULT_QS_PANEL := rising
+endif
+
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.blaze.default_qs=$(DEFAULT_QS_PANEL)
 # Versioning & OTA
 include vendor/blaze/config/version.mk
 include vendor/blaze/config/ota.mk
