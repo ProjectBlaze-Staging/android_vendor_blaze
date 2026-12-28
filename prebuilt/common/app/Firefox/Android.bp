@@ -6,6 +6,7 @@ package {
 }
 
 android_app_import {
+    overrides: ["Browser2", "Jelly"],
     name: "Firefox",
     owner: "mozilla",
     apk: "Firefox.apk",

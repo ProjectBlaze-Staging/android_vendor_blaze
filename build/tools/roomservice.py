@@ -130,6 +130,8 @@ def list_remote_branches(repo_url):
 
 
 def get_default_or_fallback_revision(repo_name, org='LineageOS'):
+    if '/' in repo_name:
+        org, repo_name = repo_name.split('/', 1)
     branches = list_remote_branches(f'https://:@github.com/{org}/{repo_name}')
     preferred = [BLAZE_BRANCH, LINEAGE_FALLBACK_BRANCH] if org == BLAZE_DEVICES_ORG else [get_default_revision(), LINEAGE_FALLBACK_BRANCH]
     if os.getenv('ROOMSERVICE_BRANCHES'):

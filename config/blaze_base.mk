@@ -75,14 +75,9 @@ PRODUCT_COPY_FILES += \
     vendor/blaze/prebuilt/common/etc/init/blaze-perf.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/blaze-perf.rc
 
 # Blaze Core Packages & Prebuilts (Vanilla)
-PRODUCT_PACKAGES -= \
-    Browser2 \
-    Jelly
-
 PRODUCT_PACKAGES += \
     BlazeIcons \
     Firefox \
-    FossifyGallery \
     ThemePicker \
     Wallpapera.jpg \
     Wallpaperb.jpg \

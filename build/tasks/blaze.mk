@@ -7,7 +7,7 @@
 # -----------------------------------------------------------------
 # BlazeAOSP OTA update package
 
-BLAZE_TARGET_PACKAGE := $(PRODUCT_OUT)/BlazeAOSP-$(BLAZE_VERSION).zip
+BLAZE_TARGET_PACKAGE := $(PRODUCT_OUT)/$(BLAZE_VERSION).zip
 SHA256 := prebuilts/build-tools/path/$(HOST_PREBUILT_TAG)/sha256sum
 
 $(BLAZE_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
